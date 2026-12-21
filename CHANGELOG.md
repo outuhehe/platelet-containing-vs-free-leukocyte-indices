@@ -1,8 +1,13 @@
 # Change log
 
+## 1.2.1-duckdb: documentation cleanup (2026-12-22)
+
+- Replaced the historical journal-specific folder name in the 1.2-duckdb changelog entry with a journal-neutral description for the BMC Surgery submission package.
+- No changes to analysis code, analytic definitions, expected outputs or published estimates.
+
 ## 1.2-duckdb: archive unification (2026-12-21)
 
-- Removed the mirrored supplementary/ folder and the legacy submission_BMC_Anesthesiology/ folder from the code archive so that the archive contains only code, documentation, environment records, tests and the 47 frozen aggregate outputs.
+- Removed the mirrored supplementary/ folder and the legacy journal-specific submission folder from the code archive so that the archive contains only code, documentation, environment records, tests and the 47 frozen aggregate outputs.
 - Regenerated MANIFEST.csv for the cleaned archive and kept the manuscript additional files and preprint sources outside the code package.
 - Aligned README, CITATION.cff and CHANGELOG to version 1.2-duckdb; corrected the stage count (15 required stages plus optional stage 21) and the tests/ description.
 

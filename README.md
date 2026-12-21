@@ -4,7 +4,7 @@ Reproducibility code for the analysis of preoperative complete blood count infla
 
 This package reads local Parquet or CSV files with in-process DuckDB. No PostgreSQL server, port, password or client tool is required. No raw patient records or row-level extracts are included. This archive contains only the analysis code, documentation, environment records, tests and frozen aggregate outputs; manuscript additional files are distributed separately with the submission package.
 
-Package version: DuckDB migration 1.2, 2026-12-21
+Package version: DuckDB migration 1.2.1, 2026-12-22
 
 ## Fast reproducibility check
 
