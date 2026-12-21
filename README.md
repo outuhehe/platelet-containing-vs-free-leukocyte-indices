@@ -2,9 +2,9 @@
 
 Reproducibility code for the analysis of preoperative complete blood count inflammatory indices and in-hospital mortality among adults undergoing major abdominal surgery. The primary comparison asks whether platelet-free indices (NLR, SIRI) discriminate in-hospital death better than platelet-containing indices (SII, PIV) in paired AUC comparisons. eICU-CRD provides a direction-consistency analysis, not external validation; calibration and decision curves are descriptive and do not establish clinical utility.
 
-This package reads local Parquet or CSV files with in-process DuckDB. No PostgreSQL server, port, password or client tool is required. No raw patient records or row-level extracts are included.
+This package reads local Parquet or CSV files with in-process DuckDB. No PostgreSQL server, port, password or client tool is required. No raw patient records or row-level extracts are included. This archive contains only the analysis code, documentation, environment records, tests and frozen aggregate outputs; manuscript additional files are distributed separately with the submission package.
 
-Package version: DuckDB migration 1.0, 2026-12-21
+Package version: DuckDB migration 1.2, 2026-12-21
 
 ## Fast reproducibility check
 
@@ -22,17 +22,17 @@ A successful full run ends with VERIFY RESULT: PASS and copies the 47 verified a
 
 | Path | What it holds |
 |---|---|
-| run_platelet_all.py | Cross-platform DuckDB master pipeline with 16 ordered stages (13 required + optional stage 21) |
+| run_platelet_all.py | Cross-platform DuckDB master pipeline with 16 ordered stages (15 required + optional stage 21) |
 | run_platelet_all.cmd, run_platelet_all.ps1, run_platelet_all.sh | One-command launchers for Windows and macOS/Linux |
 | run_platelet_config.ini.example | Optional local data-folder and Rscript path template |
 | sql/ | DuckDB extraction SQL: roster queries, codebooks, available-case index, strict five-index panel, eICU panels and panel admissions |
 | R/ | Numbered analysis stages 01-15 and optional 21, plus 00_common.R path and IO helpers |
 | figures/ | Public ROC and aggregate figure builder |
-| tests/ | Expected-output verifier, syntax parser, release checker and R helper tests |
+| tests/ | Expected-output verifier, syntax parser and R helper tests |
 | docs/ | Data setup guide |
 | environment/ | Exact Python requirement and environment notes |
 | expected_output/ | 47 frozen aggregate CSV outputs used by the verifier |
-| supplementary/ | Manuscript supplementary files mirrored from the submission package |
+| MANIFEST.csv | File list with byte sizes and SHA-256 hashes for this archive |
 | install_pkgs.R, session_info.txt, DATA_DICTIONARY.txt | R dependency installer, session record and variable dictionary |
 
 ## Stages

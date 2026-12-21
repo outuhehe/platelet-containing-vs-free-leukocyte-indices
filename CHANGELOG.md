@@ -1,6 +1,12 @@
 # Change log
 
-## DuckDB migration 1.1: dependency declaration fix (2026-12-21)
+## 1.2-duckdb: archive unification (2026-12-21)
+
+- Removed the mirrored supplementary/ folder and the legacy submission_BMC_Anesthesiology/ folder from the code archive so that the archive contains only code, documentation, environment records, tests and the 47 frozen aggregate outputs.
+- Regenerated MANIFEST.csv for the cleaned archive and kept the manuscript additional files and preprint sources outside the code package.
+- Aligned README, CITATION.cff and CHANGELOG to version 1.2-duckdb; corrected the stage count (15 required stages plus optional stage 21) and the tests/ description.
+
+## 1.1-duckdb: dependency declaration fix (2026-12-21)
 
 - Added pillow==13.0.0 and matplotlib==3.11.2 to environment/requirements-analysis.txt and updated the Python prerequisite lines in README, REPRODUCE and environment notes after the clean oxygen-PC reproduction required both packages.
 
