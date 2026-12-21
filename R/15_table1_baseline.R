@@ -7,8 +7,8 @@
 # Audit design (human-reviewed, locally executed):
 #   * Reuses the frozen interim/cbc_export_v2.csv (879 rows / 87 deaths) produced
 #     by 02_extract_index_panel.R; no heavy extraction chain is re-run.
-#   * Opens the read-only MIMIC connection only to fetch race and admission_type
-#     from mimiciv_hosp.admissions (the factory asserts read-only mode).
+#   * Reads race and admission_type from interim/panel_admissions.csv, written
+#     locally by run_platelet_all.py from the read-only DuckDB view.
 #   * The output is aggregate and contains no subject_id / hadm_id; still review
 #     aggregate cells for disclosure risk before external release.
 #
@@ -42,17 +42,13 @@ if (n_death != 87L || n_alive != 792L)
 log_msg("Panel loaded:", nrow(panel), "stays |", n_alive, "survivors |", n_death, "deaths")
 
 # ---- read-only query for race and admission_type ------------------------------
-con <- connect_mimic()
-on.exit(dbDisconnect(con), add = TRUE)
-
-# hadm_id values are integers read from a trusted local file; safe to inline.
-id_sql <- paste(panel$hadm_id, collapse = ",")
-adm <- as.data.table(dbGetQuery(con, paste0(
-  "SELECT hadm_id, race, admission_type FROM mimiciv_hosp.admissions ",
-  "WHERE hadm_id IN (", id_sql, ")")))
-log_msg("admissions rows fetched:", nrow(adm))
+adm_file <- file.path(P_INTERIM, "panel_admissions.csv")
+if (!file.exists(adm_file))
+  stop("interim/panel_admissions.csv not found; run run_platelet_all.py first.")
+adm <- as.data.table(fread(adm_file))
+log_msg("admissions rows loaded:", nrow(adm))
 if (nrow(adm) != 879L)
-  stop("Race/admission_type query did not return one row per panel stay.")
+  stop("Race/admission_type input did not contain one row per panel stay.")
 
 # ---- race grouping (explicit, human-reviewable keyword rules) -----------------
 # MIMIC stores 30+ detailed labels. Collapse into five broad categories, checked

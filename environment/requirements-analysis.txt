@@ -1,0 +1,6 @@
+# Python packages required by run_platelet_all.py
+duckdb==1.5.5
+pillow==13.0.0
+matplotlib==3.11.2
+
+# R packages are recorded in session_info.txt and install_pkgs.R

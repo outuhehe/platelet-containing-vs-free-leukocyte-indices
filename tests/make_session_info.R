@@ -36,7 +36,7 @@ lib_for_package <- function(pkg) {
   hit[which.max(nchar(hit))]
 }
 
-pkgs <- c("DBI", "RPostgres", "data.table", "pROC", "survRM2")
+pkgs <- c("data.table", "pROC", "survival", "survRM2")
 out <- c(
   "Session information for the reproducible analysis",
   paste("Generated:", format(Sys.time(), "%Y-%m-%d %H:%M:%S %Z")),

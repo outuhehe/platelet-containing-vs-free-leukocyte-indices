@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the associated article and this archive."
+title: "Platelet-free versus platelet-containing inflammatory indices after major abdominal surgery: MIMIC-IV and eICU-CRD analysis code"
+type: software
+authors:
+  - family-names: Yang
+    given-names: Qi
+    orcid: "https://orcid.org/0009-0003-2655-8483"
+    affiliation: "Department of Critical Care Medicine, Neijiang Hospital of Traditional Chinese Medicine, Neijiang, Sichuan, China"
+license: MIT
+version: 1.0-duckdb
+date-released: 2026-12-21
+keywords:
+  - MIMIC-IV
+  - eICU-CRD
+  - inflammation indices
+  - abdominal surgery
+  - reproducibility

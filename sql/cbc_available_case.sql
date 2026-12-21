@@ -28,9 +28,9 @@ d2_45_46 AS (
                OR d.long_title ILIKE '%manipulation%' OR d.long_title ILIKE '%dilation%'
                OR d.long_title ILIKE '%perfusion%' OR d.long_title ILIKE '%pericolostomy hernia%'
                THEN 'exclude'
-             WHEN d.long_title ~* '(repair|closure|revision|suture of laceration)'
+             WHEN regexp_matches(d.long_title, '(repair|closure|revision|suture of laceration)', 'i')
                AND d.long_title NOT ILIKE '%pericolostomy hernia%' THEN 'review'
-             WHEN d.long_title ~* '(resection|excision|anastomosis|enterectomy|colectomy|proctectomy|hemicolectomy|sigmoidectomy|cecectomy)'
+             WHEN regexp_matches(d.long_title, '(resection|excision|anastomosis|enterectomy|colectomy|proctectomy|hemicolectomy|sigmoidectomy|cecectomy)', 'i')
                THEN 'keep'
              ELSE 'exclude'
            END AS tier
@@ -64,7 +64,7 @@ abs_excl AS MATERIALIZED (
       OR (p.icd_code_version=10 AND (
         (LEFT(p.icd_code,2) IN ('0D','0F') AND SUBSTRING(p.icd_code FROM 5 FOR 1) IN ('3','8'))
         OR (LEFT(p.icd_code,2) IN ('0D','0F') AND (RIGHT(p.icd_code,1)='X' OR d.long_title ILIKE '%diagnostic%'))
-        OR (LEFT(p.icd_code,2) IN ('0D','0F') AND SUBSTRING(p.icd_code FROM 3 FOR 1) IN ('2','H','P','W') AND d.long_title ~* '(device|catheter|stent|tube)')
+        OR (LEFT(p.icd_code,2) IN ('0D','0F') AND SUBSTRING(p.icd_code FROM 3 FOR 1) IN ('2','H','P','W') AND regexp_matches(d.long_title, '(device|catheter|stent|tube)', 'i'))
         OR (LEFT(p.icd_code,2) IN ('0D','0F') AND SUBSTRING(p.icd_code FROM 3 FOR 1)='J')
         OR (LEFT(p.icd_code,2)='04' AND SUBSTRING(p.icd_code FROM 3 FOR 1)='C')
         OR (LEFT(p.icd_code,3)='0J' AND SUBSTRING(p.icd_code FROM 4 FOR 1)='F')
@@ -84,14 +84,14 @@ abs_surg AS (
         OR ((p.icd_code LIKE '43%' OR p.icd_code LIKE '44%' OR p.icd_code LIKE '48%'
           OR p.icd_code LIKE '50%' OR p.icd_code LIKE '510%' OR p.icd_code LIKE '51%'
           OR p.icd_code LIKE '52%' OR p.icd_code LIKE '47%')
-          AND d.long_title ~* '(resection|excision|anastomosis|gastrectomy|bypass|colectomy|hemicolectomy|proctectomy|enterectomy|hepatectomy|pancreatectomy|cholecystectomy)')
+          AND regexp_matches(d.long_title, '(resection|excision|anastomosis|gastrectomy|bypass|colectomy|hemicolectomy|proctectomy|enterectomy|hepatectomy|pancreatectomy|cholecystectomy)', 'i'))
         OR p.icd_code LIKE '47%'))
       OR (p.icd_code_version=10 AND LEFT(p.icd_code,2) IN ('0D','0F')
         AND SUBSTRING(p.icd_code FROM 3 FOR 1) IN ('1','B','T')
         AND ((LEFT(p.icd_code,2)='0D' AND SUBSTRING(p.icd_code FROM 4 FOR 1) IN ('6','7','8','9','A','B','C','D','E','F','G','H','K','L','M','N','P','Q'))
           OR (LEFT(p.icd_code,2)='0F' AND SUBSTRING(p.icd_code FROM 4 FOR 1) IN ('0','1','2','4','5','6','7','8','9','B','C','D','G')))
         AND SUBSTRING(p.icd_code FROM 5 FOR 1) NOT IN ('3','8')
-        AND RIGHT(p.icd_code,1)<>'X' AND d.long_title !~* '(diagnostic|transplant)')
+        AND RIGHT(p.icd_code,1)<>'X' AND NOT regexp_matches(d.long_title, '(diagnostic|transplant)', 'i'))
 ),
 abs_clean AS (
     SELECT s.* FROM abs_surg s
@@ -250,7 +250,7 @@ ORDER BY b.hadm_id, b.all_abs DESC, b.panel_time DESC, b.specimen_id NULLS LAST;
 -- QUERY B: full eligible roster (n=2,376) with the complete-case flag.
 -- Run the same CTE chain, then execute the SELECT below instead of Query A.
 -- Export as: outputs/cohort_roster_2376.csv
--- Hint: in psql, comment out Query A above and run this second SELECT against
+-- Hint: to run Query B separately, comment out Query A above and run this second SELECT against
 -- the identical WITH chain; or wrap the WITH chain in a temporary view.
 -- ============================================================================
 -- SELECT m.subject_id, m.hadm_id, m.hospital_expire_flag, m.admission_type,

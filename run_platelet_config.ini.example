@@ -1,0 +1,7 @@
+[data]
+# Path to the local folder containing mimiciv_hosp, mimiciv_icu, mimiciv_derived and eicu_crd
+dir = ./data
+
+[executables]
+# Optional absolute path to Rscript; leave blank to use PATH or common install locations
+rscript =
